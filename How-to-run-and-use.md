@@ -1,9 +1,4 @@
-## Build
-
- - Build
-  ```bash
-  npm run build
-  ```
+## Run the server
 
  - Run the server
 
