@@ -1,0 +1,58 @@
+## cb-mapui 설치 및 실행 방법
+
+### Prerequisite
+
+ - npm, Node.js
+   - https://github.com/nodesource/distributions 의 Node.js **v16.x** 설치 (아래 설치 명령어 예시 참조)
+     ```bash
+     # Using Ubuntu
+     curl -fsSL https://deb.nodesource.com/setup_lts.x | sudo -E bash -
+     sudo apt-get install -y nodejs
+     ```
+
+ - 의존 node 패키지: `package.json` 참고
+    `package.json` 를 기준으로 모든 의존 패키지(ol 및 parcel 포함) 설치
+     ```bash
+     npm install
+     ```
+     (Openlayers: https://openlayers.org/en/latest/doc/tutorials/bundle.html )
+
+### 빌드 및 실행
+
+ - 빌드
+  ```bash
+  npm run build
+  ```
+
+ - 서버 실행
+
+  ```bash
+  npm start
+  ```
+
+  (출력 예시)
+  ```
+  Server running at http://localhost:1324
+  ✨ Built in 6.32s
+
+  # Access to http://x.x.x.x:1324/ (ex: http://localhost:1324/)
+  ```
+
+ - 서버 접속
+
+  웹브라우저를 통해 http://x.x.x.x:1324 (ex: http://localhost:1324) 접속 
+
+  ![image](https://user-images.githubusercontent.com/5966944/200498408-35cbeace-b45b-4fe0-b2b1-9b6c42a0b49d.png)
+
+
+ - TextBox에 환경 변수 확인 및 설정
+   - TB IP/hostname: 서버 주소
+     - 웹브라우저 접속 주소와 동일하게 자동 지정
+   - TB Port: 기본값은 `1323`, 사용자가 상황에 따라 `31323` 등으로 변경하여 사용 가능
+   - TB Username, Password: CB-Tumblebug REST API (BasicAuth) 호출에 필요한 Username 및 Password (ex: `default`, `default`)
+   - NS ID: cb-mapui에 표시할 namespace를 지정
+   - Display interval: 기본값은 10 (단위: 초)며, 정상적인 양의 정수를 입력했을 때에만 유효
+ - MCIS 생성
+   - MCIS Provisioning에서 MCIS 구성을 위한 상세 정보를 설정. Location-based 를 지정한 경우 Map에 클릭하면, 추천 VM이 지정됨.
+   - 추천 VM들로 구성한 MCIS 요구사항이 마련되면, `Create MCIS` 버튼을 클릭하여 구성 정보 확인 후 MCIS 생성 요청.
+   - 생성 결과는 알림창 및 Text areabox에 표시됨.
